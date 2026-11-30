@@ -101,4 +101,79 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(SupersetError::InvalidDatasource(_))));
     }
+
+    #[test]
+    fn test_chart_new_valid() {
+        // Arrange / Act
+        let chart = SupersetChart::new(1, "Test Chart", ChartType::Bar, "db", "SELECT 1").unwrap();
+        // Assert
+        assert_eq!(chart.id, 1);
+        assert_eq!(chart.title, "Test Chart");
+        assert_eq!(chart.chart_type, ChartType::Bar);
+        assert_eq!(chart.datasource, "db");
+        assert_eq!(chart.query, "SELECT 1");
+    }
+
+    #[test]
+    fn test_list_charts() {
+        // Arrange
+        let mut mgr = SupersetManager::new();
+        mgr.add_chart(SupersetChart::new(1, "Chart 1", ChartType::Bar, "db1", "Q1").unwrap());
+        mgr.add_chart(SupersetChart::new(2, "Chart 2", ChartType::Line, "db2", "Q2").unwrap());
+        // Act / Assert
+        assert_eq!(mgr.list_charts().len(), 2);
+    }
+
+    #[test]
+    fn test_filter_by_multiple_types() {
+        // Arrange
+        let mut mgr = SupersetManager::new();
+        mgr.add_chart(SupersetChart::new(1, "Bar 1", ChartType::Bar, "db", "Q").unwrap());
+        mgr.add_chart(SupersetChart::new(2, "Line 1", ChartType::Line, "db", "Q").unwrap());
+        mgr.add_chart(SupersetChart::new(3, "Bar 2", ChartType::Bar, "db", "Q").unwrap());
+        mgr.add_chart(SupersetChart::new(4, "Pie 1", ChartType::Pie, "db", "Q").unwrap());
+        // Act
+        let bars = mgr.filter_by_type(&ChartType::Bar);
+        let lines = mgr.filter_by_type(&ChartType::Line);
+        let pies = mgr.filter_by_type(&ChartType::Pie);
+        // Assert
+        assert_eq!(bars.len(), 2);
+        assert_eq!(lines.len(), 1);
+        assert_eq!(pies.len(), 1);
+    }
+
+    #[test]
+    fn test_chart_type_values() {
+        // Arrange / Act
+        let types = vec![
+            ChartType::Bar,
+            ChartType::Line,
+            ChartType::Pie,
+            ChartType::Table,
+            ChartType::BigNumber,
+        ];
+        // Assert
+        assert_eq!(types.len(), 5);
+    }
+
+    #[test]
+    fn test_manager_default() {
+        // Arrange / Act
+        let mgr = SupersetManager::default();
+        // Assert
+        assert!(mgr.list_charts().is_empty());
+    }
+
+    #[test]
+    fn test_chart_id_unique() {
+        // Arrange
+        let mut mgr = SupersetManager::new();
+        mgr.add_chart(SupersetChart::new(1, "Chart A", ChartType::Bar, "db", "Q").unwrap());
+        mgr.add_chart(SupersetChart::new(2, "Chart B", ChartType::Line, "db", "Q").unwrap());
+        // Act
+        let chart1 = mgr.get_chart(1).unwrap();
+        let chart2 = mgr.get_chart(2).unwrap();
+        // Assert
+        assert_ne!(chart1.id, chart2.id);
+    }
 }
