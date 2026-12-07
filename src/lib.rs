@@ -207,7 +207,7 @@ mod tests {
     #[test]
     fn test_chart_type_values() {
         // Arrange / Act
-        let types = vec![
+        let types = [
             ChartType::Bar,
             ChartType::Line,
             ChartType::Pie,

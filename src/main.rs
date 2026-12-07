@@ -112,12 +112,8 @@ fn main() {
             Commands::List => {
                 for c in mgr.list_charts() {
                     println!(
-                        "id={} [{}] {} ds={} q={}",
-                        c.id,
-                        format!("{:?}", c.chart_type),
-                        c.title,
-                        c.datasource,
-                        c.query
+                        "id={} [{:?}] {} ds={} q={}",
+                        c.id, c.chart_type, c.title, c.datasource, c.query
                     );
                 }
                 if mgr.list_charts().is_empty() {
