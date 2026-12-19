@@ -1,6 +1,6 @@
 ---
 name: sigmaos-apache-superset-maintenance
-description: Maintain SigmaOS-apache-superset (system): Apache Superset analytics integration for SigmaOS
+description: "Maintain SigmaOS-apache-superset (system): Apache Superset analytics integration for SigmaOS"
 ---
 
 # SigmaOS-apache-superset Maintenance & Parity Skill
