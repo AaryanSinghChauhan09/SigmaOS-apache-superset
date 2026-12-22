@@ -6,7 +6,7 @@ Apache Superset analytics integration for SigmaOS
 
 SigmaOS-apache-superset is a SigmaOS component. **Category:** bi-analytics
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-apache-superset`
 
 **Depends on:** (none)
 

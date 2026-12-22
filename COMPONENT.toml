@@ -4,5 +4,9 @@ version = "0.1.0"
 category = "bi-analytics"
 description = "Apache Superset analytics integration for SigmaOS"
 
+[contract]
+provides = ["sigmaos-apache-superset"]
+depends_on = []
+
 [maturity]
 status = "implemented"
